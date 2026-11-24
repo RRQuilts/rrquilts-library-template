@@ -23,9 +23,10 @@ folder in `sources/` becomes a **pack** (one palette) that people can switch on 
    `description`, and `fabrics`: per-file overrides, e.g.
    `{"13900-11.jpg": {"name": "Daisy Pink", "sku": "13900 11", "size": [44, 22]}}` (size in inches).
    A folder may also hold a `palette.rrqplt` (exported from RRQuilts): its colors join the pack, so
-   a solids pack needs no images. For blocks, make a pack in RRQuilts (Libraries › Make a pack) and
-   save it in the folder as `blocks.rrqlib` (plain JSON): its blocks and their categories join the
-   pack. Paint those blocks with colors; fabric images inside blocks aren't carried yet. A file from a newer
+   a solids pack needs no images. For blocks, EPP shapes and rosettes, make a pack in RRQuilts (Libraries › Make a pack) and
+   save it in the folder as `blocks.rrqlib` (plain JSON): its blocks, EPP shapes, rosettes and their
+   categories join the pack (the gallery page shows the blocks only). Paint them with colors; fabric
+   images inside them aren't carried yet. A file from a newer
    RRQuilts than the tools stops the build (run `tools/upgrade.py`); an older one is used with a
    warning to export it again. Optional in `library.config.json`: `manufacturer`, which fabrics
    then name with their SKU (e.g. "Moda Fabrics 13900 11").

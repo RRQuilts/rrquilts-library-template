@@ -126,6 +126,9 @@ def main():
         n_palettes += sum(1 for i in doc['items'] if i['type'] == 'colors')
         for item in doc['items']:
             data = item['data']
+            # shortcut: the gallery doesn't draw EPP shapes and rosettes yet (they're in the pack all the same).
+            if item['type'] in ('epp-shape', 'rosette'):
+                continue
             if item['type'] == 'block':
                 name, size = data['notecard']['name'], ' × '.join(f'{round(n, 2):g}' for n in data['size']) + ' in'
                 tiles.append(f'<figure data-type="blocks"><a class="zoom" href="#" data-name="{esc(name)}"'
@@ -157,7 +160,7 @@ def main():
         total += len(tiles)
         who = ' · '.join(x for x in [doc.get('author', {}).get('name'), p.get('date') if p.get('date') != '??-??' else ''] if x)
         sections.append(
-            f'<section id="{esc(p["id"])}" data-types="{" ".join(sorted({"blocks" if i["type"] == "block" else "palettes" for i in doc["items"]}))}"><div class="head"><h2>{esc(p["name"])} <span>{len(tiles)}</span></h2>'
+            f'<section id="{esc(p["id"])}" data-types="{" ".join(sorted({"blocks" if i["type"] == "block" else "palettes" for i in doc["items"] if i["type"] in ("block", "colors")}))}"><div class="head"><h2>{esc(p["name"])} <span>{len(tiles)}</span></h2>'
             f'<button type="button" class="link icon" data-act="copy" aria-label="Copy link" title="Copy link">{LINK_ICON}</button>'
             f'<button type="button" class="link icon share" data-act="share" aria-label="Share" title="Share" hidden>{SHARE_ICON}</button></div>'
             f'<p class="by">{esc(who)}</p><div class="grid">{"".join(tiles)}</div></section>')
