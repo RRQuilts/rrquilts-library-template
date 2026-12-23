@@ -9,7 +9,7 @@
 A folder may hold `pack.json` (name, designer, description, tags, size_inches, crop, and `fabrics`:
 per-file overrides `{"<file>": {"name", "sku", "size": [w, h]}}`), a `palette.rrqplt` whose
 colors become the pack's (a solids pack needs no images), and a `blocks.rrqlib` (a pack made in
-RRQuilts, Libraries › Make a pack) whose blocks, EPP shapes and rosettes and their categories join the pack. Images (JPEG, PNG, WebP)
+Prunus Quilts, Libraries › Make a pack) whose blocks, EPP shapes and rosettes and their categories join the pack. Images (JPEG, PNG, WebP)
 are cropped to a centred square (unless crop is false) and saved as WebP at 256 and 512 px (and 1024 px
 with --print: about three times the size, used only when printing), never enlarged. Writes `packs/<pack>/rrqlib.json`, the images beside it, and `library.json`.
 """
@@ -47,21 +47,26 @@ def contents(doc):
 
 
 def exported(path, fmt):
-    """A file exported from RRQuilts (`palette.rrqplt`, `blocks.rrqlib`), or None. Its items go into the
-    pack as they are, so one from a newer RRQuilts than these tools is refused (its fields could be
+    """A file exported from Prunus Quilts (`palette.pdqplt`, `blocks.pdqlib`; RRQuilts' `.rrqplt` and
+    `.rrqlib` names are read too), or None. Its items go into the
+    pack as they are, so one from a newer Prunus Quilts than these tools is refused (its fields could be
     lost or mislabeled); an older one is used, with a warning to export it again."""
-    doc = read_json(path, None)
-    if doc is None:
+    for p in (path, path.with_suffix('.rrq' + path.suffix[4:])):
+        doc = read_json(p, None)
+        if doc is not None:
+            path = p
+            break
+    else:
         return None
     rel = path.relative_to(ROOT)
     if doc.get('format') != fmt or not isinstance(doc.get('version'), int):
-        sys.exit(f'{rel}: not an RRQuilts {fmt} file.')
+        sys.exit(f'{rel}: not an Prunus Quilts {fmt} file.')
     if doc['version'] > FORMATS[fmt]:
-        sys.exit(f'{rel}: made by a newer RRQuilts ({fmt} {doc["version"]}; these tools know {FORMATS[fmt]}). '
+        sys.exit(f'{rel}: made by a newer Prunus Quilts ({fmt} {doc["version"]}; these tools know {FORMATS[fmt]}). '
                  'Run `uv run tools/upgrade.py` first.')
     if doc['version'] < FORMATS[fmt]:
         print(f'    ! {rel}: {fmt} {doc["version"]} is older than {FORMATS[fmt]}; used as is. '
-              'Export it again from RRQuilts to bring it up to date.')
+              'Export it again from Prunus Quilts to bring it up to date.')
     return doc
 
 
@@ -92,9 +97,9 @@ def build_pack(cfg, folder, listed):
     approximate = not (meta.get('size_inches') or cfg.get('default_size_inches'))
     lib, pack_id = cfg['id'], f"{cfg['id']}-{slug(folder.name, 120)}"
     pdir = ROOT / 'packs' / pack_id
-    # RRQuilts exports first: a refused one stops the build before the earlier one is removed.
-    plt = exported(folder / 'palette.rrqplt', 'rrqplt')
-    made = exported(folder / 'blocks.rrqlib', 'rrqlib') or {}
+    # Prunus Quilts exports first: a refused one stops the build before the earlier one is removed.
+    plt = exported(folder / 'palette.pdqplt', 'rrqplt')
+    made = exported(folder / 'blocks.pdqlib', 'rrqlib') or {}
     old = read_json(pdir / 'rrqlib.json', None)  # the earlier build, for its revision and contents
     shutil.rmtree(pdir, ignore_errors=True)  # no images left from an earlier build
     fabrics, ids, preview = [], set(), []

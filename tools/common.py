@@ -4,11 +4,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZES = (256, 512)  # build.py --print adds 1024
-FORMATS_URL = 'https://ragingroosevelt.github.io/RRQuilts/schemas/formats.json'
+FORMATS_URL = 'https://quilting.prunusdomestic.com/schemas/formats.json'
 TEMPLATE_RAW = 'https://raw.githubusercontent.com/RRQuilts/rrquilts-library-template/main/'
 # Format versions these tools write. `tools/upgrade.py` moves a library to newer ones.
 FORMATS = {'rrqlib': 11, 'rrqlib-index': 1, 'rrqplt': 1}
-# Items a pack made in RRQuilts can hold besides palettes: blocks, and (rrqlib 8) EPP shapes and
+# Items a pack made in Prunus Quilts can hold besides palettes: blocks, and (rrqlib 8) EPP shapes and
 # rosettes (rrqlib 9: rosette colorings may follow another, carried as they are; rrqlib 10: FPP
 # blocks, a block's `fpp` record and painted section members, carried as they are; rrqlib 11: an FPP
 # reference picture's turn, `rotate`, carried as it is).

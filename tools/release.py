@@ -2,7 +2,7 @@
 """Build `.rrqlib` files into dist/: the whole library, per image size —
 <name>-256 (Light), <name>-512 (Standard, includes 256), and <name>-1024 (Print) when the library
 was built with 1024 px images (build.py --print). Import them in
-RRQuilts › Libraries › Import."""
+Prunus Quilts › Libraries › Import."""
 import re, zipfile
 from common import ROOT, read_json, repo_url, slug, write_json
 
@@ -20,7 +20,7 @@ def main():
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
     name = slug(index['name'], 80)
-    # The index inside names the repository, so RRQuilts can connect a downloaded file to it.
+    # The index inside names the repository, so Prunus Quilts can connect a downloaded file to it.
     repo = repo_url()
     index_file = dist / '.library.json'
     write_json(index_file, {**index, **({'repository': repo} if repo else {})})
@@ -39,9 +39,9 @@ def main():
                 if m and not keep(int(m.group(1))):
                     continue
                 files.append((rel, f))
-        zip_files(dist / f'{name}-{size}.rrqlib', files)
+        zip_files(dist / f'{name}-{size}.pdqlib', files)
     index_file.unlink()
-    print('\n'.join(sorted(f.name for f in dist.glob('*.rrqlib'))))
+    print('\n'.join(sorted(f.name for f in dist.glob('*.pdqlib'))))
 
 
 if __name__ == '__main__':

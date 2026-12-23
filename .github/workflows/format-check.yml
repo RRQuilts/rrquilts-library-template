@@ -1,4 +1,4 @@
-name: RRQuilts format check
+name: Prunus Quilts format check
 on:
   schedule:
     - cron: '0 9 * * 1' # Mondays
@@ -21,6 +21,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title="RRQuilts library format update available"
+          title="Prunus Quilts library format update available"
           gh issue list --search "$title in:title" --state open --json number --jq length | grep -q '^0$' &&
             gh issue create --title "$title" --body "${{ steps.check.outputs.message }}" || true

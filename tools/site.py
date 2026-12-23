@@ -23,7 +23,7 @@ SHARE_ICON = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true
 LINK_ICON = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.9 12c0-1.71 '
              '1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 '
              '0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>')
-APP = 'https://ragingroosevelt.github.io/RRQuilts/'
+APP = 'https://quilting.prunusdomestic.com/'
 
 
 def esc(s):
@@ -85,21 +85,21 @@ def about_links(index):
 
 
 def how_to(repo, index):
-    """Brief instructions for adding the library to RRQuilts."""
+    """Brief instructions for adding the library to Prunus Quilts."""
     if not repo:
-        return (f'<p>Add it in <a href="{APP}">RRQuilts</a>: <b>Libraries › Add from the web…</b> with this '
+        return (f'<p>Add it in <a href="{APP}">Prunus Quilts</a>: <b>Libraries › Add from the web…</b> with this '
                 'library\'s address, or import its <code>.rrqlib</code> file in <b>Libraries › Import</b>.</p>')
     return f'''<div class="how">
-<p>Add it to <a href="{APP}">RRQuilts</a> in one of three ways:</p>
+<p>Add it to <a href="{APP}">Prunus Quilts</a> in one of three ways:</p>
 <ol>
 <li><b>Follow <a href="{APP}libraries?add={quote(repo, safe='')}">this link</a></b> to add this library
-in RRQuilts, then enable the collections you want. New collections reach you as they're added.</li>
+in Prunus Quilts, then enable the collections you want. New collections reach you as they're added.</li>
 <li><b>Or add it by hand.</b>
 <ol type="a">
 <li>Copy this address:
 <div class="copy"><input readonly value="{esc(repo)}" aria-label="Library address"
 onfocus="this.select()"><button type="button" onclick="copyAddress(this)">Copy</button></div></li>
-<li>In RRQuilts, open <b>Libraries › Add from the web…</b></li>
+<li>In Prunus Quilts, open <b>Libraries › Add from the web…</b></li>
 <li>Paste the address and click <b>Connect</b>.</li>
 <li>Enable the collections you want.</li>
 </ol></li>
@@ -108,7 +108,7 @@ onfocus="this.select()"><button type="button" onclick="copyAddress(this)">Copy</
 <li>Download a file from the <a href="{esc(repo)}/releases/latest">latest release</a>: <code>-256</code> is
 smaller (about {file_mb(index, 256)} MB), <code>-512</code> is larger with sharper images (about
 {file_mb(index, 256, 512)} MB).</li>
-<li>In RRQuilts, open <b>Libraries › Import</b> and choose the file.</li>
+<li>In Prunus Quilts, open <b>Libraries › Import</b> and choose the file.</li>
 </ol>
 An imported file doesn't update itself. To get new collections, import a newer release.</li>
 </ol></div>'''
